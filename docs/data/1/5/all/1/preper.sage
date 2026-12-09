@@ -12,6 +12,8 @@ dynabase_systems = []
 
 K = QQ
 P.<x,y> = ProjectiveSpace(K, 1)
+# Smith2026
+dynabase_systems.append([DynamicalSystem([4*x^5 - 40*x^4*y + 35*x^3*y^2 + 430*x^2*y^3 - 429*x*y^4 - 270*y^5, 180*y^5], domain=P), '1.840b93a9.f82b2eed.1'])
 # DoHy2025
 dynabase_systems.append([DynamicalSystem([4*x^5 - 20*x^4*y - 5*x^3*y^2 + 95*x^2*y^3 - 14*x*y^4 - 60*y^5, 30*y^5], domain=P), '1.466dad47.cfc4fee7.1'])
 # Hutz2026
@@ -45,4 +47,4 @@ dynabase_systems.append([DynamicalSystem([4*x^5 - 25*x^3*y^2 + 26*x*y^4 + 5*y^5,
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([88758966490337*x^5 + 2981527184876307*x^4*y + 11066877636602289*x^3*y^2 - 75987409403569835*x^2*y^3 - 1288812439794810*x*y^4 + 17419787236064304*y^5, 1157006057963*x^5 - 50301712572351*x^4*y - 1971337131131061*x^3*y^2 + 814941375750391*x^2*y^3 + 29505024045162162*x*y^4 + 17419787236064304*y^5], domain=P), '1.d23b671e.54ace8cd.1'])
 
-print("Dynabase: 16 dynamical systems in dynabase_systems")
+print("Dynabase: 17 dynamical systems in dynabase_systems")

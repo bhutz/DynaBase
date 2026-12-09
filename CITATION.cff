@@ -25,8 +25,10 @@ keywords:
   - canonical height
   - automorphism groups
   - SageMath
-# data_release/make_release.py sets version and date-released for each data version. After
-# the first Zenodo upload, add its concept DOI once here as: doi: "10.5281/zenodo.NNNNNNN"
+# data_release/make_release.py sets version and date-released for each data version.
+# The DOI is Zenodo's concept DOI, which resolves to the latest version; each version also has
+# its own (1.0.0: 10.5281/zenodo.24377332).
+doi: "10.5281/zenodo.24377331"
 version: "1.0.0"
 date-released: "2026-11-19"
 preferred-citation:

@@ -545,6 +545,41 @@ for poly, d, c_of in [(t**2 + t + 1, 4, lambda v: QQ(1)),  # (2)a, Q(zeta_3)
 maps.extend(func_list, cites)
 
 
+###########################################
+# Gareth Smith Examples
+# Smith2026: submitted through the Dynabase comments/submission form Dec 2026.
+# Polynomials over QQ with many rational preperiodic points, each entered as
+# f(z) = N(z)/D -> [N(x,y), D*y^d]
+
+cites = ['Smith2026']
+P = ProjectiveSpace(QQ,1,'x,y')
+x,y = P.gens()
+
+func_list = []
+
+# d=4, 15 points (record was 11), cycles 1, 2, max tail 2
+func_list.append(DynamicalSystem([-x**4 + 46*x**3*y - 671*x**2*y**2 + 3146*x*y**3 + 120*y**4, 120*y**4]))
+
+# d=4, 15 points (ties the map above), a different graph: 5 fixed points (incl. infinity), max tail 1;
+func_list.append(DynamicalSystem([41*10080*y**4 - (x**2 - 529*y**2)*(x**2 - 1681*y**2), 10080*y**4]))
+
+# d=5, 16 points (record was 14), cycles 1, 2, max tail 2
+func_list.append(DynamicalSystem([x**5 - 125*x**3*y**2 + 3004*x*y**4, 720*y**5]))
+
+# d=6, 19 points (record was 15), fixed points only, max tail 1
+func_list.append(DynamicalSystem([2*508939200*y**6 - (x**2 - 4*y**2)*(x**2 - 5041*y**2)*(x**2 - 5329*y**2), 508939200*y**6]))
+
+# d=8, 19 points (record was 17), fixed points only, max tail 1
+func_list.append(DynamicalSystem([-x**8 + 1326*x**6*y**2 - 553809*x**4*y**4 + 72754084*x**2*y**6 - 1795752000*y**8, 60540480*y**8]))
+
+# d=12, 25 points (record was 21), fixed points only, max tail 1
+func_list.append(DynamicalSystem([-151*22480098186558684672000*y**12 - (x**2 - 22**2*y**2)*(x**2 - 61**2*y**2)*(x**2 - 86**2*y**2)*(x**2 - 127**2*y**2)*(x**2 - 140**2*y**2)*(x**2 - 151**2*y**2), 22480098186558684672000*y**12]))
+
+# d=13, 24 points (record was 22), cycles 1, 2, max tail 3
+func_list.append(DynamicalSystem([11*x**13 - 5369*x**11*y**2 + 993993*x**9*y**4 - 87119747*x**7*y**6 + 3623676056*x**5*y**8 - 59960684784*x**3*y**10 + 187190576640*x*y**12, 43589145600*y**13]))
+
+maps.extend(func_list, cites)
+
 
 # add them all: computed in parallel, written in order (functions/parallel_load.py)
 add_maps_NF(maps, my_session, my_cursor, log_file=log_file)

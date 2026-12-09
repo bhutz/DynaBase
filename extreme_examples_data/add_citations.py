@@ -8,6 +8,16 @@
 #                  https://www.gnu.org/licenses/
 # ****************************************************************************
 
+# run on its own: sage -c 'load("extreme_examples_data/add_citations.py")'   (from the repo root)
+import os
+import sys
+# the repository: set by the driver, otherwise the working directory
+DYNABASE_ROOT = os.environ.get('DYNABASE_ROOT') or os.getcwd()
+if not os.path.isfile(os.path.join(DYNABASE_ROOT, 'connect.py')):
+    raise RuntimeError(DYNABASE_ROOT + ' is not the Dynabase repository: run from its root, or set DYNABASE_ROOT')
+load_attach_path(DYNABASE_ROOT)
+sys.path.append(DYNABASE_ROOT)
+
 ###################################
 ###connect to database
 
@@ -17,8 +27,7 @@ load("connect.py")
 # my_session - database connection
 # my_cursor - cursor to my_session
 
-import os
-path_to_log = os.path.join(os.environ.get("DYNABASE_ROOT") or os.getcwd(), "citations_log.txt")
+path_to_log = os.path.join(DYNABASE_ROOT, "citations_log.txt")
 log_file = open(path_to_log, 'w', 1)
 
 from citations.citations_helper import add_citation
@@ -119,6 +128,9 @@ bibliography.append(['Morton1992', ['Patrick Morton'], 'Acta Arith.', 1992,\
 bibliography.append(['Poonen1998', ['Bjorn Poonen'], 'Math. Z.', 1998,\
     'Bjorn Poonen. The classificiation of rational preperiodic points of quadratic polynomials over Q: a refined conjecture. Math. Z., 228(1):11--29, 1998.',\
     'MR1617987'])
+bibliography.append(['Smith2026', ['Gareth Smith'], None, 2026,\
+    'Gareth Smith, Submitted Examples, Dynabase submission form, 2026',\
+    None])
 bibliography.append(['Stoll2008', ['Michael Stoll'], 'LMS J. Comput. Math.', 2008,\
     'Michael Stoll. Rational 6-cycles under iteration of quadratic polynomials. LMS J. Comput. Math., 11:367--380, 2008.',\
     'MR2465796'])

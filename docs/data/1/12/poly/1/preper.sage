@@ -12,6 +12,8 @@ dynabase_systems = []
 
 K = QQ
 P.<x,y> = ProjectiveSpace(K, 1)
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^12 - 70131*x^10*y^2 + 1842693003*x^8*y^4 - 22265308138193*x^6*y^6 + 121604260795521096*x^4*y^8 - 252214863172119695376*x^2*y^10 + 3490505461158734823481600*y^12, -22480098186558684672000*y^12], domain=P), '1.42b016d1.85f71f92.1'])
 # DoHy2025
 dynabase_systems.append([DynamicalSystem([x^12 - 126*x^11*y + 7049*x^10*y^2 - 230790*x^9*y^3 + 4906023*x^8*y^4 - 70986258*x^7*y^5 + 712405427*x^6*y^6 - 4956342930*x^5*y^7 + 23477770876*x^4*y^8 - 72861245016*x^3*y^9 + 138251771424*x^2*y^10 - 140949607680*x*y^11 + 57131827200*y^12, 43545600*y^12], domain=P), '1.703ec6af.88ccdb11.1'])
 # Hutz2026
@@ -21,4 +23,4 @@ dynabase_systems.append([DynamicalSystem([16391*x^12 - 673482*x^11*y + 10411807*
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([1592279639*x^12 + 3158737074*x^11*y - 642202438277*x^10*y^2 + 1327021417038*x^9*y^3 + 74225487274905*x^8*y^4 - 344961191466810*x^7*y^5 - 2329858471035263*x^6*y^6 + 16712209649304162*x^5*y^7 - 14142180837380044*x^4*y^8 - 57001311415764264*x^3*y^9 + 55257305950787040*x^2*y^10 - 27370257381331200*x*y^11 + 9714712879872000*y^12, 9714712879872000*y^12], domain=P), '1.fceebc2d.18b5a1fc.1'])
 
-print("Dynabase: 4 dynamical systems in dynabase_systems")
+print("Dynabase: 5 dynamical systems in dynabase_systems")
