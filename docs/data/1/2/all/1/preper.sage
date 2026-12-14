@@ -64,7 +64,7 @@ dynabase_systems.append([DynamicalSystem([x^2 - x*y - 2*y^2, -2*x^2 - 2*x*y + 2*
 dynabase_systems.append([DynamicalSystem([4*x^2 + 5*x*y - 9*y^2, 3*x*y + 3*y^2], domain=P), '1.30bddb74.2f10ffa3.1'])
 # WR1994, Poonen1998, Doyle2014, Doyle2018, Doyle2020
 dynabase_systems.append([DynamicalSystem([x^2 - 21/16*y^2, y^2], domain=P), '1.96cf3896.0738b144.1'])
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 # CV2017, Vishkautsan2019
 dynabase_systems.append([DynamicalSystem([2*x^2 + x*y - 3*y^2, 2*x^2 + x*y], domain=P), '1.85899dfb.043eab8a.1'])
@@ -98,7 +98,7 @@ dynabase_systems.append([DynamicalSystem([6*y^2, x^2 - x*y], domain=P), '1.ebff5
 dynabase_systems.append([DynamicalSystem([3*x^2 + x*y - 2*y^2, -x*y + 2*y^2], domain=P), '1.55f773eb.bb3584ed.1'])
 # CV2017
 dynabase_systems.append([DynamicalSystem([x^2 + 3*x*y - 4*y^2, -4*x^2 - 3*x*y + 4*y^2], domain=P), '1.1d452eb4.0c2369ce.1'])
-# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020
+# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 2*y^2, y^2], domain=P), '1.1e4552d5.ef32d183.1'])
 # Lukas2014, CV2017
 dynabase_systems.append([DynamicalSystem([2*x^2 - 2*y^2, -x^2 - 2*y^2], domain=P), '1.1e41a745.8bc476bb.1'])

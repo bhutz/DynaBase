@@ -578,6 +578,103 @@ func_list.append(DynamicalSystem([-151*22480098186558684672000*y**12 - (x**2 - 2
 # d=13, 24 points (record was 22), cycles 1, 2, max tail 3
 func_list.append(DynamicalSystem([11*x**13 - 5369*x**11*y**2 + 993993*x**9*y**4 - 87119747*x**7*y**6 + 3623676056*x**5*y**8 - 59960684784*x**3*y**10 + 187190576640*x*y**12, 43589145600*y**13]))
 
+# Gareth Smith, "Rational preperiodic points of polynomials: constructions and computations"
+# (manuscript, Dec 2026; software Zenodo 10.5281/zenodo.25102151): Table 4 (many points),
+# Appendix B (cycles of period d + 3) and Appendix C (tails of length d + 2 to a fixed point).
+# All 42 maps checked in Sage 2026-12-11. Maps conjugate over QQ to a stored map are active,
+# so the stored map gets the citation (add_function_NF finds the conjugate); the two with a
+# stored graph but no conjugate are commented out as DUPLICATE. Degrees 2 and 3 are in the
+# quadratic and cubic files (all conjugate to stored maps: Table 4 d=2 is function
+# 12, x^2 - 29/16, d=3 is 128, Benedetto2009; cycles d=2, 3 are 12 and 86;
+# tails d=2, 3 are 5 and 75).
+# Comments give (points, longest cycle, longest tail), infinity included.
+
+R = PolynomialRing(QQ, 'z')
+z = R.gen()
+
+def smith_system(f):
+    """the dynamical system [F(x,y), y^d] on P^1 of the polynomial f of degree d"""
+    d = f.degree()
+    return DynamicalSystem([sum(c*x**i*y**(d - i) for i, c in enumerate(f.list())), y**d])
+
+def smith_cycle_system(nodes):
+    """the polynomial sending each node to the next and the last to the first"""
+    n = len(nodes)
+    return smith_system(R.lagrange_polynomial([(nodes[i], nodes[(i + 1) % n]) for i in range(n)]))
+
+def smith_tail_system(nodes):
+    """the polynomial sending each node to the next, the last node fixed"""
+    n = len(nodes)
+    return smith_system(R.lagrange_polynomial([(nodes[i], nodes[min(i + 1, n - 1)]) for i in range(n)]))
+
+# Table 4 (many points); d = 4, 5, 6, 8, 12 are the maps above (conjugate over QQ, already cited)
+# d=7: (16, 1, 1)
+func_list.append(smith_system((z**7 - 1659*z**5 + 760179*z**3 - 85914361*z)/19353600))
+# d=9: (20, 2, 1)
+func_list.append(smith_system((-z**9 + 20730*z**7 - 139725633*z**5 + 336534863320*z**3 - 182883894939216*z)/17057702188800))
+# d=10: (21, 1, 1)
+func_list.append(smith_system((-z**10 + 243715*z**8 - 20072638563*z**6 + 643387822195585*z**4 - 7735064808206280736*z**2 - 325275916820357063151360)/1137454540721601822720))
+# d=11: (23, 1, 1), record (was 20)
+func_list.append(smith_system((53*z**11 - 23376*z**10 - 12916895*z**9 + 5697081840*z**8 + 1063849843839*z**7 - 469217999048688*z**6 - 34099554576366005*z**5 + 15039833731643994960*z**4 + 409958434834932879008*z**3 - 180814874956630018484736*z**2 - 1328184331260503807059200*z + 718750157050588688847360000)/301425453291224483020800))
+# d=13: (27, 1, 1), record (was 24)
+func_list.append(smith_system((-3*z**13 - 8126*z**12 + 210393*z**11 + 569884506*z**10 - 5528079009*z**9 - 14973723342378*z**8 + 66795924414579*z**7 + 180927893930956318*z**6 - 364812782386563288*z**5 - 988156223224404426096*z**4 + 756644589516359086128*z**3 + 2049497978136644644625376*z**2 - 288031904965120314028800*z - 1328202253507450172200025600)/202320883679028162048000))
+# d=14: (23, 1, 2)
+func_list.append(smith_system((-z**14 + 910*z**12 - 319137*z**10 + 55206580*z**8 - 4958201248*z**6 + 219974751360*z**4 - 3933522756864*z**2 + 14370548774400)/926269344000))
+# d=15: (24, 2, 2)
+func_list.append(smith_system((-z**15 + 875*z**13 - 303667*z**11 + 53504425*z**9 - 5092357088*z**7 + 256527980800*z**5 - 6148317855744*z**3 + 50357757542400*z)/2778808032000))
+
+# Appendix B, cycles of period d + 3 (d = 5, 7-15) or d + 2 (d = 4, 6), as ordered nodes
+# d=4: (7, 6, 0) conjugate over QQ to function 256 (Hutz2026): only adds the citation
+func_list.append(smith_cycle_system([0, 5, 2, 3, 6, 1]))
+# d=5: (9, 8, 0) conjugate over QQ to function 266 (Hutz2026): only adds the citation
+func_list.append(smith_cycle_system([0, 2, 8, 7, 1, 3, 9, 5]))
+# DUPLICATE - d=6: (9, 8, 0) graph of functions 281-284 (Hutz2026), not conjugate to them
+#func_list.append(smith_cycle_system([0, 3, 4, 2, 7, 5, 8, 1]))
+# d=7: (11, 10, 0) conjugate over QQ to function 300 (Hutz2026): only adds the citation
+func_list.append(smith_cycle_system([0, 3, 4, 5, 1, 8, 7, 9, 6, 2]))
+# d=8: (12, 11, 0) conjugate over QQ to function 307 (Hutz2026): only adds the citation
+func_list.append(smith_cycle_system([0, 1, 5, 7, 6, 9, 10, 8, 4, 2, 3]))
+# d=9: (14, 12, 0)
+func_list.append(smith_cycle_system([2, -6, -9, -4, 7, -5, -2, 6, 9, 4, -7, 5]))
+# d=10: (14, 13, 0)
+func_list.append(smith_cycle_system([0, 7, 5, 3, 4, 8, 10, 11, 9, 12, 15, 6, 1]))
+# d=11: (16, 14, 0)
+func_list.append(smith_cycle_system([1, -3, 7, -8, -2, 5, -6, -1, 3, -7, 8, 2, -5, 6]))
+# d=12: (16, 15, 0)
+func_list.append(smith_cycle_system([0, 9, 13, 11, 5, 2, 3, 1, 6, 7, 14, 12, 15, 10, 4]))
+# d=13: (18, 16, 0)
+func_list.append(smith_cycle_system([-8, 4, 3, 1, 6, -2, -5, -7, 8, -4, -3, -1, -6, 2, 5, 7]))
+# d=14: (18, 17, 0)
+func_list.append(smith_cycle_system([0, 2, 5, 6, 3, 7, 4, 1, 8, 13, 10, 9, 14, 11, 12, 15, 16]))
+# d=15: (20, 18, 0)
+func_list.append(smith_cycle_system([-11, 2, 3, -1, -6, 4, 5, 10, -7, 11, -2, -3, 1, 6, -4, -5, -10, 7]))
+
+# Appendix C, tails of length d + 2 (d >= 5) or d + 1 (d = 4) ending at a fixed point, as ordered nodes
+# d=4: (7, 1, 5) conjugate over QQ to function 258 (Hutz2026): only adds the citation
+func_list.append(smith_tail_system([3, 2, 4, 1, 5, 0]))
+# d=5: (9, 1, 7)
+func_list.append(smith_tail_system([0, 6, 2, 7, 1, 3, 10, 9]))
+# d=6: (10, 1, 8)
+func_list.append(smith_tail_system([1, 8, 5, 2, 9, 0, 3, 7, 4]))
+# DUPLICATE - d=7: (11, 1, 9) graph of function 303 (Hutz2026), not conjugate to it
+#func_list.append(smith_tail_system([0, 7, 2, 6, 8, 3, 4, 5, 9, 1]))
+# d=8: (12, 1, 10)
+func_list.append(smith_tail_system([5, 2, 3, 7, 1, 10, 4, 8, 9, 11, 0]))
+# d=9: (13, 1, 11)
+func_list.append(smith_tail_system([8, 2, 3, 10, 1, 12, 5, 6, 4, 11, 13, 0]))
+# d=10: (14, 1, 12)
+func_list.append(smith_tail_system([1, 8, 5, 11, 12, 3, 2, 7, 4, 6, 9, 13, 0]))
+# d=11: (15, 1, 13)
+func_list.append(smith_tail_system([1, 12, 6, 8, 13, 2, 11, 3, 14, 9, 4, 7, 15, 0]))
+# d=12: (16, 1, 14)
+func_list.append(smith_tail_system([5, 6, 9, 12, 14, 15, 8, 7, 4, 1, 13, 3, 10, 2, 0]))
+# d=13: (17, 1, 15)
+func_list.append(smith_tail_system([2, 12, 8, 5, 13, 7, 9, 3, 15, 6, 14, 11, 1, 4, 10, 0]))
+# d=14: (18, 1, 16)
+func_list.append(smith_tail_system([13, 10, 11, 7, 1, 14, 16, 2, 8, 3, 15, 6, 5, 12, 4, 17, 0]))
+# d=15: (19, 1, 17)
+func_list.append(smith_tail_system([14, 18, 12, 1, 6, 7, 8, 2, 4, 13, 5, 3, 11, 15, 16, 17, 0, 19]))
+
 maps.extend(func_list, cites)
 
 

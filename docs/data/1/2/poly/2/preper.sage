@@ -15,12 +15,12 @@ K.<a> = NumberField(t^2 - t - 4)  # 2.2.17.1
 P.<x,y> = ProjectiveSpace(K, 1)
 # WR1994, Poonen1998, Doyle2014, Doyle2018, Doyle2020
 dynabase_systems.append([DynamicalSystem([x^2 - 21/16*y^2, y^2], domain=P), '1.96cf3896.0738b144.1'])
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 
 K.<a> = NumberField(t^2 - t - 8)  # 2.2.33.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 
 K.<a> = NumberField(t^2 - t - 18)  # 2.2.73.1
@@ -75,12 +75,12 @@ dynabase_systems.append([DynamicalSystem([x^2 - 301/144*y^2, y^2], domain=P), '1
 
 K.<a> = NumberField(t^2 - t - 10)  # 2.2.41.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 
 K.<a> = NumberField(t^2 - t - 14)  # 2.2.57.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 
 K.<a> = NumberField(t^2 - t + 2)  # 2.0.7.1
@@ -105,7 +105,7 @@ dynabase_systems.append([DynamicalSystem([x^2 - 273/64*y^2, y^2], domain=P), '1.
 
 K.<a> = NumberField(t^2 - t - 1)  # 2.2.5.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020
+# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 2*y^2, y^2], domain=P), '1.1e4552d5.ef32d183.1'])
 
 K.<a> = NumberField(t^2 - 10)  # 2.2.40.1
@@ -115,7 +115,7 @@ dynabase_systems.append([DynamicalSystem([x^2 - 13/9*y^2, y^2], domain=P), '1.92
 
 K.<a> = NumberField(t^2 - t - 1)  # 2.2.5.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 
 K.<a> = NumberField(t^2 - t - 3)  # 2.2.13.1
@@ -149,12 +149,12 @@ dynabase_systems.append([DynamicalSystem([x^2, y^2], domain=P), '1.8a010b19.9e05
 
 K.<a> = NumberField(t^2 - 3)  # 2.2.12.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020
+# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 2*y^2, y^2], domain=P), '1.1e4552d5.ef32d183.1'])
 
 K.<a> = NumberField(t^2 - 2)  # 2.2.8.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020
+# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 2*y^2, y^2], domain=P), '1.1e4552d5.ef32d183.1'])
 
 K.<a> = NumberField(t^2 + 1)  # 2.0.4.1
@@ -189,7 +189,7 @@ dynabase_systems.append([DynamicalSystem([x^2, y^2], domain=P), '1.8a010b19.9e05
 
 K.<a> = NumberField(t^2 - t - 3)  # 2.2.13.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020
+# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 2*y^2, y^2], domain=P), '1.1e4552d5.ef32d183.1'])
 
 K.<a> = NumberField(t^2 + 1)  # 2.0.4.1

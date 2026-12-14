@@ -13,7 +13,7 @@ dynabase_systems = []
 
 K.<a> = NumberField(t^2 - t + 1)  # 2.0.3.1
 P.<x,y> = ProjectiveSpace(K, 1)
-# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026
+# WR1994, Poonen1998, Hutz2013, Doyle2014, Doyle2018, Doyle2020, DoHy2025, Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 29/16*y^2, y^2], domain=P), '1.2799614f.68d04ee2.1'])
 # Doyle2014, Doyle2018, Doyle2020
 dynabase_systems.append([DynamicalSystem([x^2 - 5/12*y^2, y^2], domain=P), '1.215aadcc.74c74d25.1'])
@@ -25,7 +25,7 @@ dynabase_systems.append([DynamicalSystem([x^2, y^2], domain=P), '1.8a010b19.9e05
 dynabase_systems.append([DynamicalSystem([x^2 - 3/4*y^2, y^2], domain=P), '1.49ef408f.a255b42e.1'])
 # Poonen1998, Doyle2014, Doyle2018, Doyle2020
 dynabase_systems.append([DynamicalSystem([x^2 - 13/9*y^2, y^2], domain=P), '1.92710271.448de5df.1'])
-# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020
+# WR1994, Poonen1998, Ingram2012, Doyle2014, Lukas2014, Doyle2018, Doyle2020, Smith2026
 dynabase_systems.append([DynamicalSystem([x^2 - 2*y^2, y^2], domain=P), '1.1e4552d5.ef32d183.1'])
 # Morton1992, Poonen1998, Doyle2014, Doyle2018, DoHi2025
 dynabase_systems.append([DynamicalSystem([x^2 + y^2, y^2], domain=P), '1.991c99ac.68df8ef0.1'])

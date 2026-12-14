@@ -28,12 +28,14 @@ dynabase_systems.append([DynamicalSystem([2*x^5 - 35*x^4*y + 180*x^3*y^2 - 205*x
 dynabase_systems.append([DynamicalSystem([4*x^5 - 45*x^3*y^2 + 30*x^2*y^3 + 56*x*y^4 - 30*y^5, 30*y^5], domain=P), '1.355f53b8.0610b4b8.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([94*x^5 - 1645*x^4*y + 8720*x^3*y^2 - 10955*x^2*y^3 - 13854*x*y^4 - 2520*y^5, -2520*y^5], domain=P), '1.cfef851e.1c4977c2.1'])
-# Hutz2026
+# Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([172*x^5 - 280*x^4*y - 1175*x^3*y^2 + 1330*x^2*y^3 + 1843*x*y^4 - 1050*y^5, -420*y^5], domain=P), '1.3a84d6a0.f85236d4.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([52*x^5 + 60*x^4*y - 305*x^3*y^2 - 45*x^2*y^3 - 242*x*y^4 - 465*y^5, -630*y^5], domain=P), '1.2d1a57db.e9267eb0.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([x^5 - 10*x^4*y - 5*x^3*y^2 + 100*x^2*y^3 + 34*x*y^4 - 120*y^5, -60*y^5], domain=P), '1.da3a68b3.1eb03349.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([12*x^5 - 245*x^4*y + 1550*x^3*y^2 - 2695*x^2*y^3 - 1982*x*y^4 - 1680*y^5, -840*y^5], domain=P), '1.e01dd7f7.eb36600d.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([181*x^5 - 3340*x^4*y + 19775*x^3*y^2 - 34460*x^2*y^3 - 22476*x*y^4 + 5040*y^5, -5040*y^5], domain=P), '1.de8ccffd.176f0d2e.1'])
 # FN1997
@@ -43,4 +45,4 @@ dynabase_systems.append([DynamicalSystem([x^5 + x*y^4, y^5], domain=P), '1.141f1
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([4*x^5 - 25*x^3*y^2 + 26*x*y^4 + 5*y^5, -10*y^5], domain=P), '1.5356d96a.14ceb2b2.1'])
 
-print("Dynabase: 15 dynamical systems in dynabase_systems")
+print("Dynabase: 16 dynamical systems in dynabase_systems")

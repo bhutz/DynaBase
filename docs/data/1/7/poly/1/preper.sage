@@ -14,6 +14,8 @@ K = QQ
 P.<x,y> = ProjectiveSpace(K, 1)
 # DoHy2025
 dynabase_systems.append([DynamicalSystem([8*x^7 - 28*x^6*y - 154*x^5*y^2 + 455*x^4*y^3 + 1022*x^3*y^4 - 2002*x^2*y^5 - 2451*x*y^6 + 1890*y^7, 630*y^7], domain=P), '1.20ad6e70.d175ad8a.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^7 - 133*x^6*y + 2961*x^5*y^2 - 20615*x^4*y^3 - 83447*x^3*y^4 + 1153908*x^2*y^5 - 447876*x*y^6, 604800*y^7], domain=P), '1.722372c7.b5ca9edb.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([2*x^7 - 35*x^6*y + 161*x^5*y^2 + 70*x^4*y^3 - 1477*x^3*y^4 + 2485*x^2*y^5 - 3726*x*y^6, 2520*y^7], domain=P), '1.25f8aeab.4609f6ef.1'])
 # Hutz2026
@@ -28,7 +30,7 @@ dynabase_systems.append([DynamicalSystem([x^7 - 14*x^6*y - 14*x^5*y^2 + 490*x^4*
 dynabase_systems.append([DynamicalSystem([11*x^7 - 77*x^6*y - 301*x^5*y^2 + 2275*x^4*y^3 + 2534*x^3*y^4 - 17318*x^2*y^5 - 7284*x*y^6 + 20160*y^7, 5040*y^7], domain=P), '1.9e3f53d6.24899745.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([x^7 + 14*x^6*y + 112*x^5*y^2 + 560*x^4*y^3 - 161*x^3*y^4 - 8134*x^2*y^5 - 2472*x*y^6 + 10080*y^7, 5040*y^7], domain=P), '1.189edd9f.ff42d641.1'])
-# Hutz2026
+# Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([17*x^7 - 70*x^6*y - 469*x^5*y^2 + 1610*x^4*y^3 + 3668*x^3*y^4 - 7840*x^2*y^5 - 6996*x*y^6 + 2520*y^7, 2520*y^7], domain=P), '1.9f7084a5.a8286a79.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([22*x^7 + 511*x^6*y + 4375*x^5*y^2 + 16765*x^4*y^3 + 27223*x^3*y^4 + 10444*x^2*y^5 - 19020*x*y^6 - 5040*y^7, -5040*y^7], domain=P), '1.a3b4236b.45f9704e.1'])
@@ -47,4 +49,4 @@ dynabase_systems.append([DynamicalSystem([x^7 + x*y^6, y^7], domain=P), '1.48690
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([215*x^7 - 7601*x^6*y + 100973*x^5*y^2 - 610445*x^4*y^3 + 1535960*x^3*y^4 - 546194*x^2*y^5 - 2468748*x*y^6 + 166320*y^7, -166320*y^7], domain=P), '1.f57e4ba8.b8276089.1'])
 
-print("Dynabase: 17 dynamical systems in dynabase_systems")
+print("Dynabase: 18 dynamical systems in dynabase_systems")

@@ -28,7 +28,7 @@ dynabase_systems.append([DynamicalSystem([x^4 + 14*x^3*y - 49*x^2*y^2 - 206*x*y^
 dynabase_systems.append([DynamicalSystem([x^4 + 30*x^3*y + 215*x^2*y^2 + 210*x*y^3 - 96*y^4, -120*y^4], domain=P), '1.b0ccbef7.1360fd95.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([11*x^4 - 122*x^3*y + 289*x^2*y^2 + 302*x*y^3 - 240*y^4, 120*y^4], domain=P), '1.f521ae59.cdcf15a3.1'])
-# Hutz2026
+# Hutz2026, Smith2026
 dynabase_systems.append([DynamicalSystem([11*x^4 + 30*x^3*y - 95*x^2*y^2 - 150*x*y^3 + 84*y^4, 60*y^4], domain=P), '1.5b167a70.d13145b7.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([7*x^4 + 6*x^3*y - 67*x^2*y^2 - 186*x*y^3 + 120*y^4, 120*y^4], domain=P), '1.4c2ad5bb.1fa09beb.1'])

@@ -189,6 +189,89 @@ def sage_func_from_coeffs_NF(coeffs, field_label):
     return DynamicalSystem(polys, domain=P)
 
 
+def centered_polynomial_NF(F):
+    """
+    For F a polynomial with totally ramified fixed point at infinity, (f(x, y) : c*y^d),
+    over a field of characteristicv0: returns the polynomial f(z, 1)/c conjugated by a translation
+    over F's field so it has no z^(d-1) term. Otherwise returns None.
+    """
+    if F.domain().dimension_relative() != 1:
+        return None
+    d = F.degree()
+    f0, f1 = list(F)
+    x, y = f1.parent().gens()
+    if f1.monomials() != [y**d] or f0.monomial_coefficient(x**d) == 0:
+        return None
+    K = F.base_ring()
+    if K.characteristic() != 0:
+        return None
+    z = PolynomialRing(K, 'z').gen()
+    f = f0(z, 1) * (1 / f1.monomial_coefficient(y**d))
+    b = f[d - 1] / (d * f[d])
+    return f(z - b) + b
+
+
+def polynomial_conjugacy_NF(F, G):
+    """
+    Whether F and G are conjugate when both are polynomials written with totally ramified
+    fixed points at infinity, (f(x, y) : c*y^d), over the same field K:
+    returns 
+        0 not conjugate,
+        1 conjugate over K,
+        2 rational twists (conjugate over an extension only),
+        None otherwise.
+
+    Method: Translate both so they have no z^(d-1) term (over K): f = sum a_i z^i, g = sum b_i z^i.
+    A conjugation between polynomials sends infinity to a totally ramified fixed point.
+    If f is not z^d, infinity is its only one, so the conjugacy is affine, and it keeps the
+    z^(d-1) coefficient 0 only if it is z -> alpha*z. That conjugates f to
+    f(alpha*z)/alpha = sum a_i alpha^(i-1) z^i, so alpha is a common nonzero root of
+    a_i t^(i-1) - b_i (i >= 1) and a_0 - b_0 t. We take their gcd over K[t], without its factors t,
+    Possiblities are
+        has degree 0 (not conjugate),
+        a root in K (conjugate over K),
+        or only roots in an extension (a twist).
+    
+    If f = a z^d and g = b z^d, the totally ramified fixed points are
+    0 and infinity, so the conjugacy is z -> alpha*z (alpha^(d-1) = b/a) or z -> 1/(beta*z)
+    (beta^(d-1) = a*b): always conjugate over QQbar, over K when b/a or a*b is a (d-1)-th
+    power in K. This is very fast in any degree, whereas conjugating_set over QQbar
+    works in the field of the fixed and periodic points and fails in degree 5 and up
+    (PARI stack overflow or timeouts).
+    """
+    # first do some early exit checking
+    if F.base_ring() != G.base_ring() or F.degree() != G.degree():
+        return None
+    f = centered_polynomial_NF(F)
+    g = centered_polynomial_NF(G)
+    if f is None or g is None:
+        return None
+    d = F.degree()
+    exponents_f = [e for e in range(d + 1) if f[e] != 0]
+    exponents_g = [e for e in range(d + 1) if g[e] != 0]
+    if exponents_f != exponents_g:
+        return 0
+    #compute the polynomial needed to check
+    K = F.base_ring()
+    t = PolynomialRing(K, 't').gen()
+    if exponents_f == [d]:
+        a, b = f[d], g[d]
+        for r in [b / a, a * b]:
+            if (t**(d - 1) - r).roots():
+                return 1
+        return 2
+    h = f[0] - g[0] * t
+    for i in range(1, d + 1):
+        h = gcd(h, f[i] * t**(i - 1) - g[i])
+    while h != 0 and h.degree() > 0 and h[0] == 0:
+        h = h // t
+    if h == 0 or h.degree() == 0:
+        return 0
+    if any(r != 0 for r, _ in h.roots()):
+        return 1
+    return 2
+
+
 def check_conjugates_NF(F,G, normalize_base=False, log_file=sys.stdout):
     """
     F,G are two sage models with same degree, dimension
@@ -197,20 +280,31 @@ def check_conjugates_NF(F,G, normalize_base=False, log_file=sys.stdout):
     1 for rationally conjugate
     2 for rational twists
 
+    Polynomials written as polynomials over the same field are decided by
+    polynomial_conjugacy_NF, without QQbar.
     """
     if normalize_base:
         F, phiF = normalize_function_NF(F)
         G, phiG = normalize_function_NF(G)
+    poly_answer = polynomial_conjugacy_NF(F, G)
+    if poly_answer is not None:
+        return poly_answer
     Kf = F.base_ring()
     Kg = G.base_ring()
-    try:
-        Fbar = F.change_ring(QQbar)
-    except ValueError:
-        Fbar = F.change_ring(F.base_ring().embeddings(QQbar)[0])
-    try:
-        Gbar = G.change_ring(QQbar)
-    except ValueError:
-        Gbar = G.change_ring(G.base_ring().embeddings(QQbar)[0])
+    if Kf == Kg:
+        #one embedding for both, so "the matrix is over Kf" means: in its image
+        sigma = Kf.embeddings(QQbar)[0]
+        Fbar = F.change_ring(sigma)
+        Gbar = G.change_ring(sigma)
+    else:
+        try:
+            Fbar = F.change_ring(QQbar)
+        except ValueError:
+            Fbar = F.change_ring(F.base_ring().embeddings(QQbar)[0])
+        try:
+            Gbar = G.change_ring(QQbar)
+        except ValueError:
+            Gbar = G.change_ring(G.base_ring().embeddings(QQbar)[0])
     CS = check_worker_results(Fbar.conjugating_set(Gbar), 'conjugating_set')
 
     if len(CS) == 0:
@@ -218,10 +312,18 @@ def check_conjugates_NF(F,G, normalize_base=False, log_file=sys.stdout):
     if Kf != Kg:
         return 1 #either conjugate or not, but not rational twists since defined over different fields
     #so we assume they have the same base field so we are looking for twists
+    #A conjugacy is over Kf when its entries (scaled so one is 1) lie in sigma(Kf): the field
+    #they generate with sigma(Kf) is then sigma(Kf) itself. (This used to normalize the
+    #entries' field and test K.is_subring(Kf), which is False for a field built separately
+    #even when it is the same field, so every conjugacy over a field other than QQ was
+    #reported as a twist. minimal=True: without it the field returned can be larger than
+    #the one the entries generate, e.g. degree 4 for 3 - i and i.)
+    gen = sigma(Kf.gen())
     for m in CS:
-        K, E, phi = number_field_elements_from_algebraics([t for r in m for t in r])
-        K, psi = normalize_field_NF(K, log_file=log_file)
-        if K.is_subring(Kf):
+        entries = [t for r in m for t in r]
+        scale = next(t for t in entries if t != 0)
+        L, E, phi = number_field_elements_from_algebraics([t / scale for t in entries] + [gen], minimal=True)
+        if L.degree() == Kf.degree():
             return 1
     return 2
 
@@ -900,20 +1002,10 @@ def polynomial_automorphism_group(F):
     Instant, where the QQbar computation can take many minutes even for z^9 + z^3,
     and times out for the large degree polynomials.
     """
-    if F.domain().dimension_relative() != 1:
+    g = centered_polynomial_NF(F)  # no z^(d-1) term
+    if g is None:
         return None
     d = F.degree()
-    f0, f1 = list(F)
-    x, y = f1.parent().gens()
-    if f1.monomials() != [y**d] or f0.monomial_coefficient(x**d) == 0:
-        return None
-    K = F.base_ring()
-    if K.characteristic() != 0:
-        return None
-    z = PolynomialRing(K, 'z').gen()
-    f = f0(z, 1) * (1 / f1.monomial_coefficient(y**d))  # the polynomial f0(z, 1) / c
-    b = f[d - 1] / (d * f[d])
-    g = f(z - b) + b  # conjugate by the translation z -> z - b: no z^(d-1) term
     exponents = [e for e in range(d + 1) if g[e] != 0]
     if exponents == [d]:
         return 2 * (d - 1), dihedral_group_name(d - 1)

@@ -631,6 +631,27 @@ maps.extend(func_list, cites)
 
 
 
+###########################################
+# Gareth Smith Examples
+# Smith2026: Gareth Smith, "Rational preperiodic points of polynomials: constructions and
+# computations" (manuscript, Dec 2026), Table 4 and Appendices B, C; the rest of its maps are in
+# the higher degree polynomials file. These are conjugate over QQ to stored maps (checked
+# 2026-12-11), so they only add the citation to those (add_function_NF finds the conjugate).
+
+cites = ['Smith2026']
+func_list = []
+P = ProjectiveSpace(QQ, 1, 'x,y')
+x, y = P.gens()
+# Table 4, d=3: (x^3 - 15x^2 + 56x)/6, 12 points; conjugate to function 128 (Benedetto2009, DoHy2025)
+func_list.append(DynamicalSystem([x**3 - 15*x**2*y + 56*x*y**2, 6*y**3]))
+# Appendix B, d=3: cycle (0, 2, 3, 1, 4), (2x^3 - 15x^2 + 25x + 12)/6; conjugate to function 86
+func_list.append(DynamicalSystem([2*x**3 - 15*x**2*y + 25*x*y**2 + 12*y**3, 6*y**3]))
+# Appendix C, d=3: tail (2, 1, 3, 0, 5), (x^3 - 3x^2 - 10x + 30)/6; conjugate to function 75
+func_list.append(DynamicalSystem([x**3 - 3*x**2*y - 10*x*y**2 + 30*y**3, 6*y**3]))
+
+maps.extend(func_list, cites)
+
+
 # add them all: computed in parallel, written in order (functions/parallel_load.py)
 add_maps_NF(maps, my_session, my_cursor, log_file=log_file)
 

@@ -38,6 +38,8 @@ dynabase_systems.append([DynamicalSystem([37*x^6 + 699*x^5*y + 3955*x^4*y^2 + 33
 dynabase_systems.append([DynamicalSystem([13*x^6 + 289*x^5*y + 2035*x^4*y^2 + 3875*x^3*y^3 - 5408*x^2*y^4 - 4164*x*y^5 + 3360*y^6, 3360*y^6], domain=P), '1.f29915b2.d8ddbeae.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([5*x^6 - x^5*y - 125*x^4*y^2 + 5*x^3*y^3 + 720*x^2*y^4 + 116*x*y^5 - 720*y^6, -240*y^6], domain=P), '1.c32f0bf3.8f696ebb.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^6 - 33*x^5*y - 185*x^4*y^2 + 1485*x^3*y^3 + 2704*x^2*y^4 - 14052*x*y^5, 5040*y^6], domain=P), '1.cfd7a618.93238189.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([742*x^6 - 19230*x^5*y + 131395*x^4*y^2 + 117540*x^3*y^3 - 2371517*x^2*y^4 - 1359570*x*y^5 + 617760*y^6, -360360*y^6], domain=P), '1.c2054d9e.c70e8919.1'])
 # Hutz2026
@@ -51,4 +53,4 @@ dynabase_systems.append([DynamicalSystem([x^6 + x*y^5, y^6], domain=P), '1.99d40
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([29*x^6 + 117*x^5*y - 745*x^4*y^2 - 1905*x^3*y^3 + 3236*x^2*y^4 - 732*x*y^5 + 15120*y^6, -5040*y^6], domain=P), '1.1cf30720.ffda36f2.1'])
 
-print("Dynabase: 19 dynamical systems in dynabase_systems")
+print("Dynabase: 20 dynamical systems in dynabase_systems")
