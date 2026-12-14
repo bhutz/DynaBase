@@ -264,6 +264,45 @@ def build_map_count_table(counts):
     return rows, column_totals, sum(counts.values())
 
 
+# Status of the distinct rational preperiodic graph table on the Extreme Examples page: is the list of graphs for that degree / type / field complete? Set by hand, like
+# PROBLEM_STATUS: (field, column) -> degree -> rating, anything missing is open. The
+# columns are GRAPH_COUNT_COLUMNS. Polynomials as in the rational preperiodic chart
+# (2026-12-14). All maps over QQ in degree 2 is open (Ben, 2026-12-14): only the first 10
+# maps of each of BCHKW2014's files are loaded, not all of their data.
+GRAPH_COUNT_COLUMNS = [('polynomial', 'Polynomial', (True,), 'poly'),
+                       ('all', 'All maps', (True, False, None), 'all')]
+GRAPH_COUNT_STATUS = {
+    ('QQ', 'polynomial'): _RATIONAL_PREPERIODIC[('QQ', 'polynomial')],
+    ('quadratic', 'polynomial'): _RATIONAL_PREPERIODIC[('quadratic', 'polynomial')],
+}
+
+
+def build_graph_count_table(graph_sets):
+    """
+    The table of distinct rational preperiodic graph structures at the top of the Extreme
+    Examples page's rational preperiodic section: [(degree, [(rating, count, data page link or None) per field x column])],
+    columns GRAPH_COUNT_COLUMNS (polynomials, and all maps: polynomial, non-polynomial and
+    is_polynomial unknown, as the "All maps" pages). graph_sets: db.get_graph_sets. A
+    cell's count is its data page's "N distinct graph structures"; its rating is
+    GRAPH_COUNT_STATUS. Degrees with a graph or a rating other than open are listed.
+    """
+    field_degrees = {'QQ': 1, 'quadratic': 2}
+    degrees = sorted({d for d, _, fd in graph_sets if fd in field_degrees.values()}
+                     | {d for status in GRAPH_COUNT_STATUS.values() for d, r in status.items() if r != 'open'})
+    rows = []
+    for d in degrees:
+        cells = []
+        for field, _ in STATUS_FIELDS:
+            fd = field_degrees[field]
+            for column, _, types, slug in GRAPH_COUNT_COLUMNS:
+                g = set().union(*(graph_sets.get((d, t, fd), set()) for t in types))
+                rating = GRAPH_COUNT_STATUS.get((field, column), {}).get(d, 'open')
+                link = data_page_rel(1, d, slug, fd, 'rational-preperiodic') if g else None
+                cells.append((rating, len(g), link))
+        rows.append((d, cells))
+    return rows
+
+
 def build_status_tables(counts, citations_by_label, best_map_citations=None, root=''):
     """
     [(problem name, has subproblems, [(degree, [(subproblem label or None,
@@ -710,7 +749,9 @@ def main():
 
     write(os.path.join(SITE_DIR, 'extreme-examples.html'),
           env.get_template('extreme_examples.html').render(
-              title='Summary of Extreme Examples', root='', sections=extreme_sections))
+              title='Summary of Extreme Examples', root='', sections=extreme_sections,
+              status_fields=STATUS_FIELDS, graph_rows=build_graph_count_table(db.get_graph_sets(conn)),
+              graph_column_labels=[label for _, label, _, _ in GRAPH_COUNT_COLUMNS]))
 
     # --- static-link pages (all top-level, so root='') ---
     write(os.path.join(SITE_DIR, 'about.html'),

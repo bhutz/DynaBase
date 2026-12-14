@@ -304,6 +304,26 @@ def get_map_counts(conn):
     return counts
 
 
+def get_graph_sets(conn):
+    """{(degree, is_polynomial, field degree): set of graph_ids} for the distinct rational
+    preperiodic graph table on the Extreme Examples page. Like the preperiodic
+    data pages, one entry per (function, field) pair - a rational_preperiodic_dim_1_NF row,
+    by *that row's* field - and graph_id is an isomorphism class, so a set's size is the
+    number of distinct graph structures, as in the data pages' headings. Rows with no
+    graph (timed out) are left out. Maps with is_polynomial unknown are keyed None (the
+    "All maps" pages include them)."""
+    cur = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+    cur.execute("""SELECT DISTINCT f.degree, f.is_polynomial, r.base_field_label, r.graph_id
+                   FROM rational_preperiodic_dim_1_nf r
+                   JOIN functions_dim_1_nf f ON f.function_id = r.function_id
+                   WHERE r.graph_id IS NOT NULL""")
+    graphs = {}
+    for row in cur.fetchall():
+        key = (row['degree'], row['is_polynomial'], field_degree_from_label(row['base_field_label']))
+        graphs.setdefault(key, set()).add(row['graph_id'])
+    return graphs
+
+
 def get_group_counts(conn):
     """{(degree, is_polynomial, field degree): number of distinct nontrivial automorphism
     groups among the dimension-1 maps of that degree, type and field}, for the

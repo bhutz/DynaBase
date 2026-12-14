@@ -51,6 +51,7 @@ degree links to the full list for that degree. The
   <ul>
     <li><a href="#rational-preperiodic">Rational preperiodic points</a>
       <ul>
+        <li><a href="#distinct-graphs">Distinct graphs</a></li>
         <li><a href="#many-points">Many points</a></li>
         <li><a href="#long-cycles">Long cycles</a></li>
         <li><a href="#long-tails">Long tails</a></li>
@@ -68,6 +69,30 @@ degree links to the full list for that degree. The
 
 <section class="data-table" id="rational-preperiodic">
   <h2>Rational Preperiodic Points{{ sage_link(sections.rational_preperiodic_export) }}</h2>
+
+  <h3 class="subproblem" id="distinct-graphs">Distinct graphs</h3>
+  <p>The number of distinct graphs of rational preperiodic points (up to isomorphism) in the database,
+  counted over the field of definition of the points: a map over &#x211A; whose preperiodic points were also
+  computed over a quadratic field counts in both columns. <i>All maps</i> includes the polynomials. Each
+  number links to that table of maps, one per graph. The rating says whether the list of graphs is known to
+  be complete; what each rating means is explained on the
+  <a href="{{ root }}background.html#status">Mathematical Background</a> page.</p>
+  <table class="status-table graph-counts">
+    <thead>
+      <tr>
+        <th rowspan="2">Degree</th>
+        {% for _, field_label in status_fields %}<th colspan="{{ graph_column_labels | length }}">{{ field_label }}</th>{% endfor %}
+      </tr>
+      <tr>
+        {% for _ in status_fields %}{% for t in graph_column_labels %}<th>{{ t }}</th>{% endfor %}{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for degree, cells in graph_rows %}
+      <tr><th>{{ degree }}</th>{% for s, n, link in cells %}<td class="status status-{{ s }}">{{ s }}{% if link %}<span class="map-count"><a href="{{ root }}{{ link }}">{{ n }} graph{{ '' if n == 1 else 's' }}</a></span>{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
 
   <h3 class="subproblem" id="many-points">Many rational preperiodic points{{ sage_link(sections.many_points.export) }}</h3>
   {{ extreme_tables(sections.many_points.groups, 'Preperiodic Points', graph=True) }}
