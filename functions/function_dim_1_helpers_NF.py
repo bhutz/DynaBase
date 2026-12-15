@@ -63,6 +63,7 @@ from functions.function_dim_1_helpers_generic import build_timeout, build_comput
 from functions.release_files import entries_with_hashes
 from functions.function_dim_1_helpers_generic import automorphism_group_structure
 from functions.function_dim_1_helpers_generic import check_worker_results
+from functions.sigma_two_NF import sigma_two_NF
 
 
 ##############################################################
@@ -370,7 +371,7 @@ def conj_in_database_NF(F, my_cursor, conj_fns=None, log_file=sys.stdout, timeou
     #now check for twists/conjugates
     #sigma_2
     if sigma_2 is None:
-        query['sigma_two'] = sigma_hash(F.sigma_invariants(2))
+        query['sigma_two'] = sigma_hash(sigma_two_NF(F))
         my_cursor.execute("""SELECT * FROM functions_dim_1_NF
             WHERE degree=%(degree)s AND
                 sigma_one=%(sigma_one)s AND sigma_two=%(sigma_two)s""",query)
@@ -532,7 +533,8 @@ def add_function_NF(F, my_cursor, bool_add_field=False, log_file=sys.stdout, tim
 
     # TODO: What about labels for Lattes maps? Should it be based on cremona label?
     s1 = computed_once(computation_key('sigma 1', F), lambda: F.sigma_invariants(1))
-    s2 = computed_once(computation_key('sigma 2', F), lambda: F.sigma_invariants(2))
+    # sigma_two_NF: the same list as F.sigma_invariants(2), much faster in high degree
+    s2 = computed_once(computation_key('sigma 2', F), lambda: sigma_two_NF(F, sigma_1=s1))
     if sigmas is not None:
         sigmas[1] = s1
         sigmas[2] = s2
