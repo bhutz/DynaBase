@@ -38,6 +38,9 @@ AUTHORS:
 #  (3) |sigma(coefficient i of Q)| <= e_i(|multipliers|) at every complex embedding sigma, from
 #      certified ball enclosures of the roots of sigma(Phi); components through the inverse of
 #      the Vandermonde matrix of the embeddings of a (also balls). This bounds the numerator.
+#      The root balls: approximations from anywhere (Aberth in double precision, PARI), then
+#      disks |w - z| <= n |Phi(z)/Phi'(z)|, Phi and Phi' in balls through f (each contains a
+#      root, as Phi'/Phi = sum 1/(z - r)); n pairwise disjoint ones hold one root each.
 #  (4) at each prime p used, for each root rho of T mod p (a degree 1 prime P = (p, a - rho)):
 #      good reduction, degrees kept, Phi mod P squarefree and prime to fix1 and to B1, B2. Then
 #      the roots of Phi mod P are all the period 2 points of f mod P, distinct and affine, paired
@@ -182,6 +185,245 @@ def _embed(c, beta, pw, CB):
     return sum(CB(q) * pw[l] for l, q in enumerate(c.list()))
 
 
+def _aberth(cA, cB, d, n, log_rho, maxit=2000):
+    """
+    Approximations (Python complex numbers) of the n roots of Phi = (A2 - z B2)/(A1 - z B1), for
+    A1, B1 with complex coefficients cA, cB (constant term first): the Aberth iteration in
+    double precision, with Phi/Phi' through the map, never Phi's badly conditioned monomial
+    form. Only approximations, which _isolate validates. None if it does not converge.
+    """
+    import numpy as np
+    from numpy.polynomial import polynomial as npoly
+    cA = np.array(cA, dtype=complex)
+    cB = np.array(cB, dtype=complex)
+    dcA = npoly.polyder(cA)
+    dcB = npoly.polyder(cB)
+    idx = np.arange(d + 1)
+
+    def newton_ratio(z):
+        a = npoly.polyval(z, cA)
+        b = npoly.polyval(z, cB)
+        da = npoly.polyval(z, dcA) if len(dcA) else 0 * z
+        db = npoly.polyval(z, dcB) if len(dcB) else 0 * z
+        fix = a - z * b
+        dfix = da - b - z * db
+        # Phi/Phi' = P2 fix/(P2' fix - P2 fix') is unchanged by scaling a, b, a', b', fix,
+        # fix' by one factor (P2 is homogeneous of degree d in (a, b)): avoids overflow
+        s = np.maximum(np.abs(a), np.abs(b))
+        s = np.where(s > 0, s, 1.0)
+        a, b, da, db, fix, dfix = a / s, b / s, da / s, db / s, fix / s, dfix / s
+        pa = a[None, :] ** idx[:, None]          # pa[i] = a^i
+        pbr = (b[None, :] ** idx[:, None])[::-1]  # pbr[i] = b^(d-i)
+        A2 = (cA[:, None] * pa * pbr).sum(0)
+        B2 = (cB[:, None] * pa * pbr).sum(0)
+        AX = (idx[1:, None] * cA[1:, None] * pa[:-1] * pbr[1:]).sum(0)
+        BX = (idx[1:, None] * cB[1:, None] * pa[:-1] * pbr[1:]).sum(0)
+        AY = ((d - idx[:-1])[:, None] * cA[:-1, None] * pa[:-1] * pbr[1:]).sum(0)
+        BY = ((d - idx[:-1])[:, None] * cB[:-1, None] * pa[:-1] * pbr[1:]).sum(0)
+        P2 = A2 - z * B2
+        dP2 = AX * da + AY * db - B2 - z * (BX * da + BY * db)
+        return P2 * fix / (dP2 * fix - P2 * dfix)
+
+    rho = float(np.exp(log_rho)) if np.isfinite(log_rho) else 1.0
+    z = rho * np.exp(2j * np.pi * (np.arange(n) + 0.25) / n)
+    rng = np.random.default_rng(1)
+    restarts = 0
+    with np.errstate(all='ignore'):
+        for it in range(maxit):
+            N = newton_ratio(z)
+            D = z[:, None] - z[None, :]
+            np.fill_diagonal(D, np.inf)
+            w = N / (1 - N * (1.0 / D).sum(1))
+            bad = ~np.isfinite(w)
+            if bad.any():
+                # overflow, or a pole hit: restart those approximations on the circle
+                restarts += 1
+                if restarts > 50:
+                    return None
+                w[bad] = 0
+                z[bad] = rho * np.exp(2j * np.pi * rng.random(bad.sum()))
+            z = z - w
+            if not bad.any() and np.all(np.abs(w) <= 1e-14 * np.maximum(1.0, np.abs(z))):
+                return [complex(u) for u in z]
+    return None
+
+
+def _phi_evaluator(a1c, b1c, d, a1, b1, da1, db1):
+    """
+    A function u -> (balls containing Phi(u), Phi'(u)), or None when fix1(u) may vanish,
+    with Phi = P2/fix1 and f^2 by composition (chain rule): far better conditioned than
+    Phi's monomial form. a1c, b1c: the coefficient balls of A1, B1; a1, ..., db1: A1, B1 and
+    their derivatives over the ball field.
+    """
+    def value_and_derivative(u):
+        a, b = a1(u), b1(u)
+        da, db = da1(u), db1(u)
+        fix = a - u * b
+        if fix.contains_zero():
+            return None
+        dfix = da - b - u * db
+        pa = [a.parent()(1)]
+        pb = [a.parent()(1)]
+        for i in range(d):
+            pa.append(pa[-1] * a)
+            pb.append(pb[-1] * b)
+        A2 = sum(a1c[i] * pa[i] * pb[d - i] for i in range(d + 1))
+        B2 = sum(b1c[i] * pa[i] * pb[d - i] for i in range(d + 1))
+        AX = sum(i * a1c[i] * pa[i - 1] * pb[d - i] for i in range(1, d + 1))
+        AY = sum((d - i) * a1c[i] * pa[i] * pb[d - i - 1] for i in range(d))
+        BX = sum(i * b1c[i] * pa[i - 1] * pb[d - i] for i in range(1, d + 1))
+        BY = sum((d - i) * b1c[i] * pa[i] * pb[d - i - 1] for i in range(d))
+        P2 = A2 - u * B2
+        dP2 = (AX * da + AY * db) - B2 - u * (BX * da + BY * db)
+        return P2 / fix, (dP2 * fix - P2 * dfix) / fix ** 2
+    return value_and_derivative
+
+
+def _isolate(n, CB, value_and_derivative, approx):
+    """
+    (balls, bad): n balls, each containing exactly one root of P (the true polynomial, of
+    degree n, that value_and_derivative evaluates), from approximations approx (any points
+    will do); or None and the indices of the approximations whose disks are not isolated.
+    For any z, the disk |w - z| <= n |P(z)/P'(z)| contains a root, since
+    P'(z)/P(z) = sum_k 1/(z - r_k); so n pairwise disjoint such disks contain exactly one root
+    each. (The inclusion FLINT/Arb's acb_poly_validate_roots uses.)
+    """
+    RBp = CB.base()
+    z = [CB(CB(u).mid()) for u in approx]            # exact centers
+    rads = []
+    bad = set()
+    for j, zj in enumerate(z):
+        vd = value_and_derivative(zj)
+        if vd is None or vd[1].contains_zero():
+            bad.add(j)
+            rads.append(None)
+        else:
+            rads.append((vd[0] / vd[1]).abs().upper() * n)
+    # pairwise disjoint, |z_j - z_k| > r_j + r_k; sweep over the real parts (floats, with slack
+    # for their rounding: only to skip pairs, the test itself is in balls)
+    good = [j for j in range(n) if rads[j] is not None]
+    xs = {j: float(z[j].real().mid()) for j in good}
+    order = sorted(good, key=lambda j: xs[j])
+    rmax = float(max(rads[j] for j in good)) if good else 0.0
+    for i in range(len(order)):
+        j = order[i]
+        for l in range(i + 1, len(order)):
+            k = order[l]
+            if xs[k] - xs[j] > 1.01 * (float(rads[j]) + rmax) + 2.0 ** -50 * (abs(xs[j]) + abs(xs[k])) + 1e-300:
+                break           # z_k and the rest are too far right to meet disk j
+            if not ((z[j] - z[k]).abs() > RBp(rads[j]) + RBp(rads[k])):
+                bad.update((j, k))
+    if bad:
+        return None, bad
+    return [zj.add_error(r) for zj, r in zip(z, rads)], bad     # add_error rounds the radius up
+
+
+def _aberth_local(z, bad, CB, vd, prec, maxit=200):
+    """
+    Aberth steps at this precision for the approximations z[j], j in bad (the rest fixed):
+    their repulsion separates approximations that collapsed onto one root of a cluster in
+    double precision, which Newton steps cannot. Only approximations.
+    """
+    import cmath
+    tol = -(3 * prec) // 4
+    z = list(z)
+    bad = sorted(bad)
+    for i, j in enumerate(bad):          # tiny distinct offsets, so no two coincide
+        u = complex(z[j].mid())
+        z[j] = CB((z[j] + CB(cmath.exp(2j * cmath.pi * (i + 0.5) / len(bad)) * 2.0 ** -30 * max(1.0, abs(u)))).mid())
+    for it in range(maxit):
+        done = True
+        for j in bad:
+            e = vd(z[j])
+            if e is None or e[1].contains_zero():
+                done = False
+                continue
+            N = e[0] / e[1]
+            S = sum(1 / (z[j] - z[k]) for k in range(len(z)) if k != j and not (z[j] - z[k]).is_zero())
+            w = N / (1 - N * S)
+            if not (w.real().is_finite() and w.imag().is_finite()):
+                done = False
+                continue
+            if w.abs().mid().log2() > tol + max(0, z[j].abs().mid().log2()):
+                done = False
+            z[j] = CB((z[j] - w).mid())
+        if done:
+            break
+    return z
+
+
+def _certify(approx, n, CB, vd, prec):
+    """Balls around the n roots from approximations: Newton refinement, then up to 4 rounds of
+    local Aberth steps on the disks that are not isolated; None if that fails."""
+    z = _refine(approx, CB, vd, prec)
+    for rnd in range(5):
+        roots, bad = _isolate(n, CB, vd, z)
+        if roots is not None or rnd == 4:
+            return roots
+        z = _aberth_local(z, bad, CB, vd, prec)
+
+
+def _refine(approx, CB, vd, prec, maxit=12):
+    """
+    Newton steps in balls at this precision, from approximations approx, until every step is
+    below 2^(-3 prec/4) (relative), at most maxit times: the exact centers _isolate needs, so
+    its disks shrink with the precision. Only approximations; a failed step keeps the point.
+    """
+    tol = -(3 * prec) // 4                         # log2 of the relative tolerance
+    z = [CB(CB(u).mid()) for u in approx]
+    for it in range(maxit):
+        done = True
+        for j, u in enumerate(z):
+            e = vd(u)
+            if e is None or e[1].contains_zero():
+                continue
+            step = e[0] / e[1]
+            if step.abs().mid().log2() > tol + max(0, u.abs().mid().log2()):
+                done = False
+            z[j] = CB((u - step).mid())
+        if done:
+            break
+    return z
+
+
+def _roots(Pj, CB, prec, d, a1c, b1c, polys, cache, key, stats):
+    """
+    Certified balls, one around each root of Pj (Phi at one embedding), or None (then more
+    precision). Approximations from Aberth (double precision; the last certified centers are
+    cached per embedding for the next precision), certified by _certify; if that fails below
+    1024 bits, None (more precision); else PARI's polroots, then Sage's own ball roots.
+    """
+    n = Pj.degree()
+    vd = _phi_evaluator(a1c, b1c, d, *polys)
+    if key not in cache:
+        t0 = time.time()
+        lc, c0 = Pj.leading_coefficient(), Pj[0]
+        log_rho = 0.0 if c0.contains_zero() or lc.contains_zero() else (
+            float(c0.abs().mid().log()) - float(lc.abs().mid().log())) / n
+        cache[key] = _aberth([complex(c.mid()) for c in a1c], [complex(c.mid()) for c in b1c],
+                             d, n, log_rho)
+        stats['aberth s'] = stats.get('aberth s', 0) + time.time() - t0
+    if cache[key] is not None:
+        roots = _certify(cache[key], n, CB, vd, prec)
+        if roots is not None:
+            cache[key] = [u.mid() for u in roots]
+            return roots
+        if prec < 1024:
+            return None               # more precision first: the fallbacks are much slower
+    stats.setdefault('root fallbacks', []).append((prec, 'pari'))
+    approx = pari([pari(c.mid()) for c in Pj.list()]).Polrev().polroots(precision=prec)
+    approx = [CB(pari(u).real().sage(), pari(u).imag().sage()) for u in approx]
+    roots = _certify(approx, n, CB, vd, prec)
+    if roots is not None:
+        cache[key] = [u.mid() for u in roots]
+        return roots
+    stats['root fallbacks'].append((prec, 'sage'))
+    try:
+        return Pj.roots(multiplicities=False)          # certified isolation, or ValueError
+    except ValueError:
+        return None
+
+
 def _archimedean_bounds(K, T, r, Phi, k, A1, B1, d, stats):
     """
     Certified upper bounds, as log2 values:
@@ -193,6 +435,7 @@ def _archimedean_bounds(K, T, r, Phi, k, A1, B1, d, stats):
     Complex conjugate embeddings give the same absolute values, so each pair is done once.
     """
     prec = 128
+    cache = {}                   # Aberth approximations, per embedding
     while prec <= 2 ** 15:
         CB = ComplexBallField(prec)
         try:
@@ -214,19 +457,19 @@ def _archimedean_bounds(K, T, r, Phi, k, A1, B1, d, stats):
         Rc = PolynomialRing(CB, 'z')
         dA1 = A1.derivative()
         dB1 = B1.derivative()
-        for beta, wt in zip(embs, weights):
+        for ei, (beta, wt) in enumerate(zip(embs, weights)):
             pw = None if beta is None else [beta ** l for l in range(r)]
             emb = lambda poly: Rc([_embed(c, beta, pw, CB) for c in poly.list()])
             Pj = emb(Phi)
-            try:
-                roots = Pj.roots(multiplicities=False)     # certified isolation, or ValueError
-            except ValueError:
-                ok = False
-                break
-            if len(roots) != Phi.degree():
-                ok = False
-                break
             a1, b1, da1, db1 = emb(A1), emb(B1), emb(dA1), emb(dB1)
+            a1c = [_embed(c, beta, pw, CB) for c in A1.padded_list(d + 1)]
+            b1c = [_embed(c, beta, pw, CB) for c in B1.padded_list(d + 1)]
+            t0 = time.time()
+            roots = _roots(Pj, CB, prec, d, a1c, b1c, (a1, b1, da1, db1), cache, ei, stats)
+            stats['roots s'] = stats.get('roots s', 0) + time.time() - t0
+            if roots is None or len(roots) != Phi.degree():
+                ok = False
+                break
 
             def fprime(u):
                 bu = b1(u)

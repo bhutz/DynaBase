@@ -195,8 +195,6 @@ dynabase_systems.append([DynamicalSystem([x^3 + 3*x^2*y, 10*y^3], domain=P), '1.
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 12*x*y^2 + 4*y^3, 5*y^3], domain=P), '1.9c7c5c77.82d8f347.1'])
 # Benedetto2009
-dynabase_systems.append([DynamicalSystem([x^3 + 6*x^2*y + 9*x*y^2, -10*y^3], domain=P), '1.02e22378.e8ed0b25.1'])
-# Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 9*x^2*y + 10*y^3, -10*y^3], domain=P), '1.c67b1a1f.27a80360.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - x*y^2 + y^3, y^3], domain=P), '1.a05bf936.ba882769.1'])
@@ -221,4 +219,4 @@ dynabase_systems.append([DynamicalSystem([x^3 + x*y^2 + y^3, y^3], domain=P), '1
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + y^3, y^3], domain=P), '1.28588048.de1f547a.1'])
 
-print("Dynabase: 104 dynamical systems in dynabase_systems")
+print("Dynabase: 103 dynamical systems in dynabase_systems")

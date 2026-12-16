@@ -253,10 +253,15 @@ def write_graph_images(site_dir, graphs):
     """
     graphs: {graph_id: edges}. Writes docs/graphs/{graph_id}.svg for each and
     returns the set of graph_ids that have an image. An empty graph (no rational
-    preperiodic points) gets no image, so its table cell is a dash.
+    preperiodic points) gets no image, so its table cell is a dash. Images of
+    graph_ids no longer shown (e.g. a graph merged into another) are deleted.
     """
     os.makedirs(os.path.join(site_dir, GRAPH_DIR), exist_ok=True)
     graphs = {g: e for g, e in graphs.items() if e}
+    keep = {f'{graph_id}.svg' for graph_id in graphs}
+    for name in os.listdir(os.path.join(site_dir, GRAPH_DIR)):
+        if name.endswith('.svg') and name not in keep:
+            os.remove(os.path.join(site_dir, GRAPH_DIR, name))
     for graph_id, edges in graphs.items():
         with open(os.path.join(site_dir, GRAPH_DIR, f'{graph_id}.svg'), 'w', encoding='utf-8') as f:
             f.write(graph_svg(edges))

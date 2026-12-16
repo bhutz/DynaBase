@@ -1154,18 +1154,22 @@ def identify_graph(G, f, my_cursor, type, log_file=sys.stdout):
         if i > max_tail:
             max_tail = i
     graph_data['max_tail'] = int(max_tail)
-    #check whether the graph is in the table
+    # check whether the graph is in the table
+    # periodic_cycles and preperiodic_components list the components in whatever order
+    # connected_components gives (components of the same size in any order), so they are
+    # compared as sorted lists here, not as arrays in the query
     my_cursor.execute("""SELECT
-         graph_id, edges, type
+         graph_id, edges, type, periodic_cycles, preperiodic_components
          FROM graphs_dim_1_NF
         WHERE cardinality=%(cardinality)s AND
-            periodic_cycles = %(periodic_cycles)s AND
             num_components = %(num_components)s AND
-            preperiodic_components = %(preperiodic_components)s AND
             max_tail = %(max_tail)s
         """,graph_data)
     # Check for isomorphic graphs
     for row in my_cursor.fetchall():
+        if (sorted(row['periodic_cycles'] or []) != sorted(graph_data['periodic_cycles'])
+                or sorted(row['preperiodic_components'] or []) != sorted(graph_data['preperiodic_components'])):
+            continue
         G_graph = array_to_graph(row['edges'])
         if G_graph.is_isomorphic(G):
             log_file.write('graph already in table: ' + str(row['graph_id']) + '\n')
