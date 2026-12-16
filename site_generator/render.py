@@ -542,7 +542,7 @@ def format_bibliography(citation_rows):
     year, citation, mathscinet), already sorted by caller. Renders the actual
     reference text, each with an #cite-<label> anchor matching the links
     format_citations() builds from the data tables, plus a MathSciNet link
-    when available.
+    when available. URLs in the citation text are linked.
     """
     if not citation_rows:
         return '<p class="empty">No citations are attached to any function currently on this site.</p>'
@@ -553,7 +553,9 @@ def format_bibliography(citation_rows):
         if mr:
             mr_num = mr[2:] if mr.upper().startswith('MR') else mr
             mr_link = f' <a href="https://mathscinet.ams.org/mathscinet-getitem?mr={mr_num}">{mr}</a>'
+        # a URL in the citation text (e.g. a GitHub repository) becomes a link
+        text = re.sub(r'(https?://[^\s<>"]+?)([.,;)]?)(?=\s|$)', r'<a href="\1">\1</a>\2', c['citation'] or '')
         items.append(
-            f'<li id="cite-{c["label"]}"><b>[{c["label"]}]</b> {c["citation"]}{mr_link}</li>'
+            f'<li id="cite-{c["label"]}"><b>[{c["label"]}]</b> {text}{mr_link}</li>'
         )
     return '<ul class="bibliography">\n' + '\n'.join(items) + '\n</ul>'

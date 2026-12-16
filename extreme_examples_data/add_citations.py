@@ -129,7 +129,7 @@ bibliography.append(['Poonen1998', ['Bjorn Poonen'], 'Math. Z.', 1998,\
     'Bjorn Poonen. The classificiation of rational preperiodic points of quadratic polynomials over Q: a refined conjecture. Math. Z., 228(1):11--29, 1998.',\
     'MR1617987'])
 bibliography.append(['Smith2026', ['Gareth Smith'], None, 2026,\
-    'Gareth Smith, Submitted Examples, Dynabase submission form, 2026',\
+    'Gareth Smith, Submitted Examples, Dynabase submission form, 2026, https://github.com/listlesssalmon/arithmetic-dynamics',\
     None])
 bibliography.append(['Stoll2008', ['Michael Stoll'], 'LMS J. Comput. Math.', 2008,\
     'Michael Stoll. Rational 6-cycles under iteration of quadratic polynomials. LMS J. Comput. Math., 11:367--380, 2008.',\
