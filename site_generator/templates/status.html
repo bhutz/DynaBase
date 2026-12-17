@@ -21,7 +21,7 @@
     <tr{% if loop.first and has_sub %} class="degree-start"{% endif %}>
       {% if loop.first %}<th rowspan="{{ subrows | length }}">{{ degree }}</th>{% endif %}
       {% if has_sub %}<th class="subproblem-label">{{ label }}</th>{% endif %}
-      {% for s, count, cites in statuses %}<td class="status status-{{ s }}">{{ s }}{% if count is not none %}<span class="map-count">{{ count }} group{{ '' if count == 1 else 's' }}</span>{% endif %}{% if cites %}<span class="status-cites">{{ cites | safe }}</span>{% endif %}</td>{% endfor %}
+      {% for s, count, cites in statuses %}<td class="status status-{{ s }}">{{ s }}{% if count is not none %}<span class="map-count">{{ count | safe }}</span>{% endif %}{% if cites %}<span class="status-cites">{{ cites | safe }}</span>{% endif %}</td>{% endfor %}
     </tr>
     {% endfor %}
     {% endfor %}

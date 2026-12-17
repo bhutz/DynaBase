@@ -220,7 +220,7 @@ POLYNOMIAL_AUTOMORPHISM_CITATION = 'FN1997'
 def status_citation_labels():
     """every label cited by the status page, so the bibliography includes them"""
     labels = {POLYNOMIAL_AUTOMORPHISM_CITATION}
-    for by_cell in STATUS_CITATIONS.values():
+    for by_cell in list(STATUS_CITATIONS.values()) + [ALL_GRAPHS_CITATIONS]:
         for by_degree in by_cell.values():
             for cites in by_degree.values():
                 labels.update(cites)
@@ -244,6 +244,14 @@ SUBPROBLEM_STATUS = {
         ('Long cycles', _RATIONAL_PREPERIODIC),
         ('Long tails', _RATIONAL_PREPERIODIC),
     ],
+}
+# the rational preperiodic chart's row for the distinct graph structures (build_status_tables):
+# rated as GRAPH_COUNT_STATUS, citing ALL_GRAPHS_CITATIONS ((field, type) -> degree -> labels,
+# set by hand, Ben 2026-12-17)
+ALL_GRAPHS_LABEL = 'All graphs'
+ALL_GRAPHS_CITATIONS = {
+    ('QQ', 'polynomial'): {2: ['Poonen1998'], 3: ['Benedetto2009', 'Smith2026']},
+    ('quadratic', 'polynomial'): {2: ['Doyle2014', 'Doyle2018', 'Doyle2020']},
 }
 
 
@@ -304,16 +312,19 @@ def build_graph_count_table(graph_sets):
     return rows
 
 
-def build_status_tables(counts, citations_by_label, best_map_citations=None, root=''):
+def build_status_tables(counts, citations_by_label, best_map_citations=None, root='', with_graphs=False):
     """
     [(problem name, has subproblems, [(degree, [(subproblem label or None,
-    [(status, count or None, citations html) per field x type])])])] for the charts: one
+    [(status, count html or None, citations html) per field x type])])])] for the charts: one
     row per degree, or one per subproblem in each degree (SUBPROBLEM_STATUS). counts:
     db.get_group_counts (distinct nontrivial automorphism groups); only
     COUNTED_STATUS_PROBLEMS show it. Proven and conjectural cells (CITED_STATUSES) cite
     STATUS_CITATIONS; experimental cells cite the best map in the database for that
     problem (best_map_citations: (problem, subproblem label, field, type, degree) ->
     citation ids; see best_map_citations in main).
+    with_graphs: the rational preperiodic chart gets a last row in each degree,
+    ALL_GRAPHS_LABEL, rated as the Extreme Examples page's distinct graph table
+    (GRAPH_COUNT_STATUS) and citing ALL_GRAPHS_CITATIONS (Ben, 2026-12-17).
     """
     field_degrees = {'QQ': 1, 'quadratic': 2}
     tables = []
@@ -336,12 +347,26 @@ def build_status_tables(counts, citations_by_label, best_map_citations=None, roo
                 ids = []
             by_id = {c['id']: c for c in citations_by_label.values()}
             cites = render.format_citations(ids, by_id, root) if ids else ''
+            if count is not None:
+                count = '%d group%s' % (count, '' if count == 1 else 's')
             return rating, count, cites
 
-        rows = [(degree, [(label, [cell(status, label, field, type_name, is_poly, degree)
-                                   for field, _ in STATUS_FIELDS for type_name, is_poly in TYPES])
-                          for label, status in subproblems])
-                for degree in DEGREES]
+        def graph_cell(field, type_name, degree):
+            rating = GRAPH_COUNT_STATUS.get((field, type_name), {}).get(degree, 'open')
+            labels = ALL_GRAPHS_CITATIONS.get((field, type_name), {}).get(degree, [])
+            ids = [citations_by_label[l]['id'] for l in labels if l in citations_by_label]
+            by_id = {c['id']: c for c in citations_by_label.values()}
+            return rating, None, render.format_citations(ids, by_id, root) if ids else ''
+
+        rows = []
+        for degree in DEGREES:
+            subrows = [(label, [cell(status, label, field, type_name, is_poly, degree)
+                                for field, _ in STATUS_FIELDS for type_name, is_poly in TYPES])
+                       for label, status in subproblems]
+            if problem == 'rational-preperiodic' and with_graphs:
+                subrows.append((ALL_GRAPHS_LABEL, [graph_cell(field, type_name, degree)
+                                                   for field, _ in STATUS_FIELDS for type_name, is_poly in TYPES]))
+            rows.append((degree, subrows))
         tables.append((problem_name, problem in SUBPROBLEM_STATUS, rows))
     return tables
 
@@ -748,10 +773,11 @@ def main():
         'export': (write_extreme_export('automorphism-groups', 'automorphism groups (smallest degree for each group)',
                                         automorphism_winners) if automorphism_winners else None)}
 
+    graph_sets = db.get_graph_sets(conn)
     write(os.path.join(SITE_DIR, 'extreme-examples.html'),
           env.get_template('extreme_examples.html').render(
               title='Summary of Extreme Examples', root='', sections=extreme_sections,
-              status_fields=STATUS_FIELDS, graph_rows=build_graph_count_table(db.get_graph_sets(conn)),
+              status_fields=STATUS_FIELDS, graph_rows=build_graph_count_table(graph_sets),
               graph_column_labels=[label for _, label, _, _ in GRAPH_COUNT_COLUMNS]))
 
     # --- static-link pages (all top-level, so root='') ---
@@ -807,7 +833,7 @@ def main():
               title='Status of Problems', root='',
               status_tables=build_status_tables(db.get_group_counts(conn),
                                                 {c['label']: c for c in citations_by_id.values()},
-                                                best_map_citations),
+                                                best_map_citations, with_graphs=True),
               polynomial_automorphism_citation=render.format_citations(
                   [c['id'] for c in citations_by_id.values() if c['label'] == POLYNOMIAL_AUTOMORPHISM_CITATION],
                   citations_by_id, ''),
