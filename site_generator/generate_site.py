@@ -268,11 +268,12 @@ def build_map_count_table(counts):
 # PROBLEM_STATUS: (field, column) -> degree -> rating, anything missing is open. The
 # columns are GRAPH_COUNT_COLUMNS. Polynomials as in the rational preperiodic chart
 # (2026-12-14). All maps over QQ in degree 2 is open (Ben, 2026-12-14): only the first 10
-# maps of each of BCHKW2014's files are loaded, not all of their data.
+# maps of each of BCHKW2014's files are loaded, not all of their data. Polynomials of degree
+# 4-13 over QQ are open here (Ben, 2026-12-17), though experimental in the chart.
 GRAPH_COUNT_COLUMNS = [('polynomial', 'Polynomial', (True,), 'poly'),
                        ('all', 'All maps', (True, False, None), 'all')]
 GRAPH_COUNT_STATUS = {
-    ('QQ', 'polynomial'): _RATIONAL_PREPERIODIC[('QQ', 'polynomial')],
+    ('QQ', 'polynomial'): {2: 'conjectural', 3: 'experimental'},
     ('quadratic', 'polynomial'): _RATIONAL_PREPERIODIC[('quadratic', 'polynomial')],
 }
 

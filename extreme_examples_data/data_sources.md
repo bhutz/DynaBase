@@ -170,6 +170,18 @@ This file lists the data and data sources.
     
     - The automorphism groups of quadratic rational maps (the symmetry locus: C_2, and S_3 at one point). The degree 2 rational map with automorphism group exactly C_2: z + 1/z, the smallest height example (S_3 is the de Faria-Hutz map 1/z^2)
 
+# Dynabase Submissions
+
+- Polynomials over QQ
+  
+  - Gareth Smith (Smith2026; code at https://github.com/listlesssalmon/arithmetic-dynamics)
+    
+    - December 7, 2026, through the Dynabase comments/submission form: 7 polynomials with many rational preperiodic points. New records for degree 4 (15 points, was 11), 5 (16, was 14), 6 (19, was 15), 8 (19, was 17), 12 (25, was 21) and 13 (24, was 22), plus a second degree 4 map with 15 points and a different graph
+    
+    - December 11, 2026, from the manuscript "Rational preperiodic points of polynomials: constructions and computations": the 42 maps of Table 4 (many points, degrees 2 through 15), Appendix B (cycles of period d + 3, or d + 2 for d = 4, 6) and Appendix C (tails of length d + 2, or d + 1 for d = 4, ending at a fixed point). 24 have a graph structure new for their degree, including new records for degree 11 (23 points, was 20) and degree 13 (27 points, was 24). 16 are conjugate over QQ to maps already included (11 earlier maps and the 5 form submissions above), so they add this citation. The other 2 have graphs already in the database and are not included
+    
+    - December 16, 2026: 57 more maps, each with a rational preperiodic graph structure new for its degree: 53 cubic polynomials, 3 of degree 7 and 1 of degree 9. One of the degree 7 maps is a new record (17 points, was 16)
+
 # Personal Communications
 
 - Quadratic Rational Functions
