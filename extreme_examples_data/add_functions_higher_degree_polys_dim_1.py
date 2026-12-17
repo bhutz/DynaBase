@@ -678,6 +678,26 @@ func_list.append(smith_tail_system([14, 18, 12, 1, 6, 7, 8, 2, 4, 13, 5, 3, 11, 
 maps.extend(func_list, cites)
 
 
+# Smith2026, second batch (sent 2026-12-16, from Gareth Smith): degree 7 and 9 polynomials
+# over QQ, each with a rational preperiodic graph not stored for its degree over QQ.
+# New most rational points for degree 7
+# Comments give (points, longest cycle, longest tail), infinity included.
+cites = ['Smith2026']
+func_list = []
+P = ProjectiveSpace(QQ, 1, 'x,y')
+x, y = P.gens()
+# (-3*x^7 + 14*x^6 + 798*x^5 - 3724*x^4 - 53067*x^3 + 247646*x^2 + 657072*x - 243936)/604800: (17, 1, 2), periodic 8, largest component 8
+func_list.append(DynamicalSystem([-3*x**7 + 14*x**6*y + 798*x**5*y**2 - 3724*x**4*y**3 - 53067*x**3*y**4 + 247646*x**2*y**5 + 657072*x*y**6 - 243936*y**7, 604800*y**7]))
+# (3*x^7 + 44*x^6 - 546*x^5 - 8008*x^4 + 24843*x^3 + 364364*x^2 - 24300*x - 4791600)/302400: (16, 1, 1), periodic 8, largest component 7
+func_list.append(DynamicalSystem([3*x**7 + 44*x**6*y - 546*x**5*y**2 - 8008*x**4*y**3 + 24843*x**3*y**4 + 364364*x**2*y**5 - 24300*x*y**6 - 4791600*y**7, 302400*y**7]))
+# (-8*x^7 + 119*x^6 + 1456*x^5 - 21658*x^4 - 66248*x^3 + 985439*x^2 + 871200*x - 963900)/806400: (16, 1, 1), periodic 8, largest component 7
+func_list.append(DynamicalSystem([-8*x**7 + 119*x**6*y + 1456*x**5*y**2 - 21658*x**4*y**3 - 66248*x**3*y**4 + 985439*x**2*y**5 + 871200*x*y**6 - 963900*y**7, 806400*y**7]))
+# (-17*x^9 + 16*x^8 + 22542*x^7 - 21216*x^6 - 9414753*x^5 + 8860944*x^4 + 1236819428*x^3 - 1164065344*x^2 - 4798080000*x + 23888793600)/20583763200: (20, 1, 2), periodic 10, largest component 10
+func_list.append(DynamicalSystem([-17*x**9 + 16*x**8*y + 22542*x**7*y**2 - 21216*x**6*y**3 - 9414753*x**5*y**4 + 8860944*x**4*y**5 + 1236819428*x**3*y**6 - 1164065344*x**2*y**7 - 4798080000*x*y**8 + 23888793600*y**9, 20583763200*y**9]))
+
+maps.extend(func_list, cites)
+
+
 # add them all: computed in parallel, written in order (functions/parallel_load.py)
 add_maps_NF(maps, my_session, my_cursor, log_file=log_file)
 

@@ -12,10 +12,16 @@ dynabase_systems = []
 
 K = QQ
 P.<x,y> = ProjectiveSpace(K, 1)
+# Smith2026
+dynabase_systems.append([DynamicalSystem([24*x^7 + 364*x^6*y + 714*x^5*y^2 - 8351*x^4*y^3 - 20664*x^3*y^4 + 43771*x^2*y^5 + 35046*x*y^6 + 17136*y^7, -75600*y^7], domain=P), '1.92d9a92b.3e5ffe42.1'])
 # DoHy2025
 dynabase_systems.append([DynamicalSystem([8*x^7 - 28*x^6*y - 154*x^5*y^2 + 455*x^4*y^3 + 1022*x^3*y^4 - 2002*x^2*y^5 - 2451*x*y^6 + 1890*y^7, 630*y^7], domain=P), '1.20ad6e70.d175ad8a.1'])
 # Smith2026
 dynabase_systems.append([DynamicalSystem([2*x^7 - 133*x^6*y + 2961*x^5*y^2 - 20615*x^4*y^3 - 83447*x^3*y^4 + 1153908*x^2*y^5 - 447876*x*y^6, 604800*y^7], domain=P), '1.722372c7.b5ca9edb.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([24*x^7 - 244*x^6*y - 582*x^5*y^2 + 9017*x^4*y^3 + 2064*x^3*y^4 - 77839*x^2*y^5 - 480*x*y^6, 37800*y^7], domain=P), '1.47395849.66fc169a.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([64*x^7 - 700*x^6*y - 1148*x^5*y^2 + 26873*x^4*y^3 - 16142*x^3*y^4 - 260407*x^2*y^5 + 150660*x*y^6, -100800*y^7], domain=P), '1.b3342881.f246a3f9.1'])
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([2*x^7 - 35*x^6*y + 161*x^5*y^2 + 70*x^4*y^3 - 1477*x^3*y^4 + 2485*x^2*y^5 - 3726*x*y^6, 2520*y^7], domain=P), '1.25f8aeab.4609f6ef.1'])
 # Hutz2026
@@ -51,4 +57,4 @@ dynabase_systems.append([DynamicalSystem([x^7 + x*y^6, y^7], domain=P), '1.48690
 # Hutz2026
 dynabase_systems.append([DynamicalSystem([215*x^7 - 7601*x^6*y + 100973*x^5*y^2 - 610445*x^4*y^3 + 1535960*x^3*y^4 - 546194*x^2*y^5 - 2468748*x*y^6 + 166320*y^7, -166320*y^7], domain=P), '1.f57e4ba8.b8276089.1'])
 
-print("Dynabase: 19 dynamical systems in dynabase_systems")
+print("Dynabase: 22 dynamical systems in dynabase_systems")

@@ -28,8 +28,16 @@ dynabase_systems.append([DynamicalSystem([4*x^3 + 36*x^2*y + 35*x*y^2 - 39*y^3, 
 dynabase_systems.append([DynamicalSystem([x^3 - 169*x*y^2, 120*y^3], domain=P), '1.60cf1f41.93839f3d.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + 15*x^2*y - 94*x*y^2 - 120*y^3, -120*y^3], domain=P), '1.d5bb2990.93839f3d.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 54*x^2*y + 431*x*y^2 + 126*y^3, -210*y^3], domain=P), '1.3aaca67b.0362a069.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 151*x*y^2 + 30*y^3, 60*y^3], domain=P), '1.c713f014.80ec0177.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 42*x^2*y + 227*x*y^2 + 30*y^3, -120*y^3], domain=P), '1.748f6ecd.bbee7f78.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 33*x^2*y + 62*x*y^2, -120*y^3], domain=P), '1.db02e317.e10771c5.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^3 + 39*x^2*y + 139*x*y^2 - 150*y^3, -60*y^3], domain=P), '1.0e811329.f33848a0.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([2*x^3 + 3*x^2*y - 5*x*y^2 - 3*y^3, 3*y^3], domain=P), '1.6c31920d.23659318.1'])
 # Benedetto2009
@@ -58,6 +66,8 @@ dynabase_systems.append([DynamicalSystem([30*x^3 + 10*x^2*y - 73*x*y^2 - 51*y^3,
 dynabase_systems.append([DynamicalSystem([x^3 - 289*x*y^2, 120*y^3], domain=P), '1.d3322e60.fe6b480f.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([4*x^3 + 72*x^2*y + 143*x*y^2 - 150*y^3, -120*y^3], domain=P), '1.5895b006.fe6b480f.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([14*x^3 - 21*x^2*y - 161*x*y^2 + 114*y^3, 60*y^3], domain=P), '1.c681ed57.ca471c76.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + 3*x^2*y - 4*x*y^2, 6*y^3], domain=P), '1.d35164de.5a2d4a89.1'])
 # Benedetto2009
@@ -80,6 +90,28 @@ dynabase_systems.append([DynamicalSystem([x^3 + 21*x^2*y + 116*x*y^2 - 84*y^3, -
 dynabase_systems.append([DynamicalSystem([2*x^3 + 9*x^2*y - 71*x*y^2, 60*y^3], domain=P), '1.ec62e512.1527212a.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 9*x^2*y - 82*x*y^2 + 72*y^3, -24*y^3], domain=P), '1.ec9eaa2b.ae019b43.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([14*x^3 - 27*x^2*y - 269*x*y^2 + 132*y^3, 120*y^3], domain=P), '1.2ed6fdbc.a2e298d0.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([14*x^3 + 81*x^2*y + 49*x*y^2 + 36*y^3, -60*y^3], domain=P), '1.7cabea3b.6535a273.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^3 - 21*x^2*y - 557*x*y^2 - 444*y^3, -120*y^3], domain=P), '1.7f57c8c7.848fb7b7.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([18*x^3 - 51*x^2*y - 19*x*y^2 + 50*y^3, -60*y^3], domain=P), '1.6d961621.b0049b48.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 169/108*x*y^2 + 2015/2916*y^3, y^3], domain=P), '1.8e07e97d.7d629a98.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([4*x^3 + 21*x^2*y - 28*x*y^2 - 30*y^3, -15*y^3], domain=P), '1.81a90a27.9b33ecf5.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 361/108*x*y^2 - 703/2916*y^3, y^3], domain=P), '1.64f1b8cb.10c37f0e.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([6*x^3 + 35*x^2*y - 11*x*y^2 - 30*y^3, -30*y^3], domain=P), '1.49985741.9da8e5bd.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([14*x^3 - 131*x^2*y + 139*x*y^2 + 164*y^3, -60*y^3], domain=P), '1.1e7c1791.e58817ba.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([6*x^3 + 13*x^2*y - 41*x*y^2 - 28*y^3, 10*y^3], domain=P), '1.2323b20c.c293000a.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([4*x^3 - 45*x^2*y - 169*x*y^2 + 210*y^3, 210*y^3], domain=P), '1.7b32d2a6.50bb92f2.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + 3*x^2*y - 4*x*y^2 - 6*y^3, 3*y^3], domain=P), '1.0e0be859.9f04d392.1'])
 # Benedetto2009
@@ -118,6 +150,28 @@ dynabase_systems.append([DynamicalSystem([x^3 - 25*x*y^2, 24*y^3], domain=P), '1
 dynabase_systems.append([DynamicalSystem([x^3 - 34*x*y^2, 15*y^3], domain=P), '1.32d4db34.b4f711d2.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 12*x^2*y + 14*x*y^2 + 12*y^3, -15*y^3], domain=P), '1.a391bfe6.b4f711d2.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([8*x^3 - 33*x^2*y - 41*x*y^2 + 30*y^3, -30*y^3], domain=P), '1.2f7d1a24.90d9f6e4.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([258*x^3 + 175*x^2*y - 427*x*y^2 - 342*y^3, -342*x^3 - 427*x^2*y + 175*x*y^2 + 258*y^3], domain=P), '1.02c51850.9470e400.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([342*x^3 - 427*x^2*y - 175*x*y^2 + 258*y^3, 258*x^3 - 175*x^2*y - 427*x*y^2 + 342*y^3], domain=P), '1.d906f4f9.9470e400.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([30*x^3 + 301*x^2*y + 729*x*y^2 + 260*y^3, -60*y^3], domain=P), '1.047471f5.ac7a0444.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^3 - x^2*y - 91*x*y^2, 30*y^3], domain=P), '1.d8c3d953.0d10920d.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([70*x^3 + 33*x^2*y - 567*x*y^2 - 574*y^3, 44*y^3], domain=P), '1.ba1afc42.89f0ab50.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([7*x^3 + 441*x^2*y + 2744*x*y^2, -2640*y^3], domain=P), '1.13d2351e.2d617fbd.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 11881/10800*x*y^2 + 2236571/2916000*y^3, y^3], domain=P), '1.bfa07be0.30f38f18.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([6*x^3 - x^2*y - 79*x*y^2 - 6*y^3, 30*y^3], domain=P), '1.a3e263ff.c4318a81.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([6*x^3 - 91*x^2*y + 49*x*y^2 + 90*y^3, -84*y^3], domain=P), '1.cb3c46b4.b7d34a81.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([9*x^3 + 91*x^2*y - 100*y^3, -100*y^3], domain=P), '1.c17a7e87.1e3e3a67.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([2*x^3 + 3*x^2*y + x*y^2, 3*y^3], domain=P), '1.5666a87e.1d985361.1'])
 # Benedetto2009
@@ -146,6 +200,30 @@ dynabase_systems.append([DynamicalSystem([x^3 + 3*x^2*y - 118*x*y^2 - 30*y^3, 30
 dynabase_systems.append([DynamicalSystem([x^3 - 15*x^2*y + 4*x*y^2 + 20*y^3, -20*y^3], domain=P), '1.719a1fdf.3f0bfdc6.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + 18*x^2*y - 43*x*y^2 - 60*y^3, 30*y^3], domain=P), '1.50fb41f1.86a98177.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([4*x^3 + x^2*y - 4*x*y^2 + 2*y^3, -3*y^3], domain=P), '1.56f54956.845842be.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 8281/13068*x*y^2 + 2813993/3881196*y^3, y^3], domain=P), '1.9cb2b768.3466bcd6.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 4*x^2*y - 51*x*y^2 + 30*y^3, 12*y^3], domain=P), '1.97443399.e8ad05f6.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([15*x^3 - 11*x^2*y - 18*x*y^2 + 8*y^3, 6*y^3], domain=P), '1.52b702a3.1caae4d4.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 3364/1323*x*y^2 + 70180/250047*y^3, y^3], domain=P), '1.0506fbc0.f8d1927b.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 169/108*x*y^2 - 2359/2916*y^3, y^3], domain=P), '1.d1fca262.b604cf78.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([10*x^3 + 11*x^2*y - 8*x*y^2 - 9*y^3, 6*y^3], domain=P), '1.297418a4.0c903591.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([12*x^3, 17*x^2*y - 14*x*y^2 - 15*y^3], domain=P), '1.be1f6d4a.297cd432.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^3 + 5*x^2*y - 4*x*y^2 - 3*y^3, -3*y^3], domain=P), '1.2ba9d0ed.bc65c070.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([18*x^3 - 67*x^2*y - 41*x*y^2 + 90*y^3, -60*y^3], domain=P), '1.9d30eec1.66547c0f.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([174*x^3 - 53*x^2*y - 177*x*y^2 + 50*y^3, -60*y^3], domain=P), '1.a69b3388.2c36b316.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([10*x^3 - 11*x^2*y - 8*x*y^2 + 9*y^3, -18*y^3], domain=P), '1.979ae1bd.76a14830.1'])
 # Benedetto2009, AMT2020
 dynabase_systems.append([DynamicalSystem([x^3 - 3*x*y^2 + 2*y^3, 2*y^3], domain=P), '1.2142a8dc.f10f2f86.1'])
 # Benedetto2009, AMT2020
@@ -174,6 +252,24 @@ dynabase_systems.append([DynamicalSystem([x^3 - 55*x*y^2 + 18*y^3, 24*y^3], doma
 dynabase_systems.append([DynamicalSystem([x^3 - 3*x*y^2, -y^3], domain=P), '1.da2b6adb.6af3bd89.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 5*x*y^2, 2*y^3], domain=P), '1.e8f34f37.b869fe93.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^3 - x^2*y - 4*x*y^2 + 2*y^3, -2*y^3], domain=P), '1.8bfb876e.271addcd.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([5*x^3 + 6*x^2*y - 3*x*y^2 - 4*y^3, -4*y^3], domain=P), '1.114664d3.01bbc543.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([3*x^3 + 2*x^2*y - 5*x*y^2, 4*y^3], domain=P), '1.071341e0.873634c8.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([5*x^3 - 21*x^2*y + 16*y^3, 16*y^3], domain=P), '1.07abbb8f.9ad730e7.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 + 5*x^2*y - 2*y^3, -2*y^3], domain=P), '1.870cccb4.63b747e9.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([3*x^3 - x^2*y - 2*x*y^2, -2*y^3], domain=P), '1.0b4434c7.627a35f5.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([34*x^3 - 69*x^2*y - 82*x*y^2 + 105*y^3, 42*y^3], domain=P), '1.4329ed42.b33b092e.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 1/108*x*y^2 - 323/2916*y^3, y^3], domain=P), '1.652c734f.801c71b1.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([21*x^3 - 14*x^2*y - 35*x*y^2 + 12*y^3, 12*y^3], domain=P), '1.b753ccd2.2c511d42.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - x*y^2 + 2*y^3, 2*y^3], domain=P), '1.59621430.4a780c14.1'])
 # Benedetto2009
@@ -196,6 +292,14 @@ dynabase_systems.append([DynamicalSystem([x^3 + 3*x^2*y, 10*y^3], domain=P), '1.
 dynabase_systems.append([DynamicalSystem([x^3 - 12*x*y^2 + 4*y^3, 5*y^3], domain=P), '1.9c7c5c77.82d8f347.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - 9*x^2*y + 10*y^3, -10*y^3], domain=P), '1.c67b1a1f.27a80360.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([2*x^3 + x^2*y - 3*y^3, 6*y^3], domain=P), '1.bb2e5ba4.69909135.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([5*x^3 + 6*x^2*y - 3*x*y^2 - 4*y^3, 4*y^3], domain=P), '1.1d853779.034fca29.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([392*x^3 - 392*x^2*y - 45*x*y^2, -45*y^3], domain=P), '1.8814b32b.734f6a75.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([3375*x^3 - 3375*x^2*y + 392*y^3, 420*y^3], domain=P), '1.469cba2c.a1d2788b.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 - x*y^2 + y^3, y^3], domain=P), '1.a05bf936.ba882769.1'])
 # Benedetto2009
@@ -208,6 +312,8 @@ dynabase_systems.append([DynamicalSystem([3*x^3 - 9*x*y^2 + 2*y^3, 2*y^3], domai
 dynabase_systems.append([DynamicalSystem([x^3 + 3*x^2*y - 2*x*y^2, 2*y^3], domain=P), '1.8fa7c1b0.9cdf89a9.1'])
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + 6*x^2*y + 13*x*y^2, -10*y^3], domain=P), '1.8a748cc1.13d3bf64.1'])
+# Smith2026
+dynabase_systems.append([DynamicalSystem([x^3 - 1/3*x*y^2 - 16/27*y^3, y^3], domain=P), '1.244c1ed5.a3cb44a5.1'])
 # Benedetto2009, AMT2020
 dynabase_systems.append([DynamicalSystem([x^3 - y^3, -y^3], domain=P), '1.ad88b95b.f2825a1c.1'])
 # Benedetto2009
@@ -219,4 +325,4 @@ dynabase_systems.append([DynamicalSystem([x^3 + x*y^2 + y^3, y^3], domain=P), '1
 # Benedetto2009
 dynabase_systems.append([DynamicalSystem([x^3 + y^3, y^3], domain=P), '1.28588048.de1f547a.1'])
 
-print("Dynabase: 103 dynamical systems in dynabase_systems")
+print("Dynabase: 156 dynamical systems in dynabase_systems")
